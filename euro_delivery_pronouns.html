@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euro Delivery — Pronoun Driver</title>
+<style>
+:root{--ink:#eef3f8;--muted:#a3b4c6;--panel:#172637;--rim:#2c4156;--blue:#36a0f4;--orange:#ffc353;--green:#57e29a;--red:#ff818a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101b28;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background-image:radial-gradient(ellipse at 30% 0%,#263d50 0%,#101b28 63%)}button{font:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible{outline:3px solid #fff3a1;outline-offset:3px}main{max-width:1180px;margin:auto;padding:16px 18px 22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.brand{display:flex;align-items:center;gap:10px}.brand-icon{font-size:30px;background:linear-gradient(145deg,#ffd86a,#d88e37);border-radius:8px;display:grid;place-items:center;width:47px;height:47px;box-shadow:0 3px 0 #8e5c25}.brand h1{font-size:clamp(20px,3vw,30px);letter-spacing:-.7px;line-height:1.04;margin:0;font-weight:900}.brand p{margin:4px 0 0;font-size:12px;color:#acc3d4;font-weight:700;letter-spacing:1px;text-transform:uppercase}.tools{display:flex;gap:7px}.tool{padding:9px 13px;border:1px solid #486077;border-radius:8px;background:#253b50;color:#e8f4ff;font-size:13px;font-weight:750}.tool:hover:not(:disabled){background:#385673}
+.hud{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px;margin-bottom:11px}.meter{background:var(--panel);border:1px solid var(--rim);border-radius:9px;padding:8px 12px;min-width:0}.meter label{display:block;color:#9eb4c9;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:2px}.meter strong{font-size:clamp(14px,2.1vw,22px);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}.meter strong.money{color:var(--green)}.meter small{font-size:11px;color:#a6bed0}.fuel{display:flex;align-items:center;gap:7px}.fuel small{color:#d7e4f0;font-weight:800}.fuelbar{height:8px;background:#0d1722;border-radius:4px;overflow:hidden;flex:1}.fuelbar i{height:100%;display:block;background:linear-gradient(90deg,#ffb448,#4ed49b);transition:width .25s ease}
+.route-strip{display:flex;align-items:center;padding:7px 11px;background:#182b3c;border:1px solid #344d60;gap:6px;border-radius:8px;margin-bottom:12px;overflow:hidden}.route-city{font-size:clamp(10px,1.4vw,14px);white-space:nowrap;color:#94a9bb;display:flex;align-items:center;gap:5px;font-weight:700}.route-city.passed{color:#73d39e}.route-city.current{color:#fff;font-weight:950}.route-city.current .dot{background:#ffcf61;box-shadow:0 0 0 3px #ffd57635}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#68839b;flex-shrink:0}.route-city.passed .dot{background:#69da94}.route-line{height:1px;flex:1;background:#3a5368;min-width:3px}.route-line.passed{background:#63cc86}.game{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:12px;align-items:start}.left{min-width:0}
+.dispatch{background:#e5edf1;color:#152435;border-radius:11px 11px 0 0;border:1px solid #afc0ca;padding:11px 16px;box-shadow:inset 0 1px 0 #fff}.dispatch-top{display:flex;gap:9px;justify-content:space-between;align-items:center}.dispatch-label{font-size:10px;font-weight:900;color:#476679;letter-spacing:1.2px;text-transform:uppercase}.dispatch-icon{background:#506c7b;border-radius:50%;display:grid;place-items:center;width:25px;height:25px;color:#fff;font-size:13px}.dispatch-radio{display:flex;align-items:center;gap:6px}.question-number{font-size:11px;font-weight:800;color:#526b79}.context{font-size:14px;color:#45616f;font-weight:720;margin:5px 0 1px}.question{font-size:clamp(21px,3.8vw,33px);font-weight:850;letter-spacing:-.55px;line-height:1.25;margin:1px 0 7px}.blank{color:#126394;background:#cbe1ea;padding:1px 10px;border-bottom:3px solid #2c83b3;border-radius:4px;white-space:nowrap}.blank.filled{background:#d4f4dd;color:#176e41;border-color:#50bb76}.scene{position:relative;background:#adc8d5;overflow:hidden;isolation:isolate;border-left:1px solid #3c5163;border-right:1px solid #3c5163;min-height:230px;aspect-ratio:1000/460}.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.signs{position:absolute;top:7%;left:5%;right:5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;z-index:3;align-items:stretch}.sign{border-radius:6px;background:linear-gradient(#2c6e56,#195642);border:3px solid #e8f3e7;color:white;font-weight:850;font-size:clamp(14px,2.4vw,24px);padding:10px 4px 7px;box-shadow:0 4px 0 #143b2c,0 5px 8px #0005;text-shadow:0 1px 2px #0005;min-width:0;line-height:1.1;transition:background .15s,transform .15s;white-space:normal;overflow-wrap:anywhere;position:relative}.sign small{display:block;font-size:10px;font-weight:750;opacity:.8;margin-bottom:4px;letter-spacing:.8px}.sign .arrow{display:block;font-size:18px;margin-top:3px;line-height:1}.sign:not(:disabled):hover{background:#317e60;transform:translateY(-2px)}.sign.selected{border-color:#ffdc7f;box-shadow:0 4px 0 #7f601f,0 0 0 3px #ffd75c80;background:#236a51}.sign.correct{background:#177942;border-color:#b1ffc5;box-shadow:0 4px 0 #0c552c,0 0 0 3px #7ff3a667}.sign.wrong{background:#8c3d40;border-color:#ffd0d2;box-shadow:0 4px 0 #612328}.sign:disabled:not(.correct):not(.wrong){opacity:.82}
+.scene-badge{position:absolute;bottom:10px;left:11px;z-index:4;font-size:11px;letter-spacing:.8px;color:#e6edf2;background:#142332dd;border:1px solid #ffffff30;border-radius:5px;padding:6px 8px;font-weight:800}.speed-limit{position:absolute;bottom:12px;right:13px;color:#242b33;border:4px solid #bf4945;border-radius:50%;width:48px;height:48px;background:white;display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 2px 6px #0006;z-index:4}
+.dash{background:#152231;border:1px solid #33475b;border-radius:0 0 10px 10px;padding:10px 12px;display:flex;gap:9px;align-items:center;justify-content:space-between}.wheel-buttons{display:flex;gap:7px;align-items:center}.steer{min-width:42px;width:50px;min-height:43px;background:#30475d;color:#eef6ff;font-size:23px;border:1px solid #58758b;border-radius:7px;box-shadow:0 3px 0 #0a1622;font-weight:900}.steer:not(:disabled):hover{background:#40617c}.steer:disabled{opacity:.5}.speed{text-align:center;min-width:65px;font-size:18px;font-weight:900;line-height:1}.speed small{display:block;font-size:10px;color:#a7bfd1;margin-top:4px}.drive{background:linear-gradient(#ffc963,#e9a23c);border:1px solid #f4d18c;color:#222a31;border-radius:8px;min-height:46px;padding:8px 17px;font-size:17px;font-weight:950;box-shadow:0 3px 0 #936322;flex:1;max-width:250px;white-space:nowrap}.drive:disabled{opacity:.5;box-shadow:none}.drive:not(:disabled):hover{filter:brightness(1.11)}.feedback{padding:10px 12px;border:1px solid #3b5064;background:#1a2938;border-radius:8px;margin-top:10px;color:#c1d5e5;font-size:14px;font-weight:700;min-height:42px;display:flex;align-items:center}.feedback.good{color:#b4f8cf;background:#1d4434;border-color:#377e57}.feedback.bad{color:#ffd2d4;background:#502a31;border-color:#90515a}.right{display:grid;gap:10px}.panel{background:var(--panel);border:1px solid var(--rim);border-radius:10px;padding:13px}.panel h2{color:#aec2d2;text-transform:uppercase;letter-spacing:1.4px;font-size:11px;margin:0 0 9px;font-weight:850}.cargo{display:flex;align-items:center;gap:10px}.cargo .cargo-box{width:53px;height:53px;background:#263f54;border-radius:9px;display:grid;place-items:center;font-size:31px;flex-shrink:0}.cargo strong{font-size:18px;line-height:1.1;display:block}.cargo small{font-size:12px;color:#afc1ce}.info-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#b1c2d0;margin-top:11px}.info-row b{color:#f3f6f7}.deliverybar{display:flex;gap:5px;margin-top:11px}.deliverybar span{height:10px;background:#2c4152;flex:1;border-radius:3px}.deliverybar .done{background:#48ca82}.legend{display:grid;gap:9px;font-size:13px;color:#c4d2de}.legend div{display:flex;align-items:center;gap:8px}.key{background:#293e52;border:1px solid #50697e;color:#fff;font-weight:850;display:inline-grid;place-items:center;border-radius:4px;min-width:25px;padding:3px 6px;box-shadow:0 2px 0 #071522;font-size:11px}.swatch-row{display:flex;gap:8px}.swatch{width:29px;height:29px;border:2px solid #546b7e;border-radius:6px;box-shadow:0 2px 0 #0a1622}.swatch.active{outline:2px solid white;outline-offset:2px}.switch{display:flex;gap:6px;margin-top:3px}.switch button{background:#263e52;color:#cce0ec;padding:7px 9px;border-radius:6px;border:1px solid #466076;font-size:12px;font-weight:800;flex:1}.switch button.active{background:#395c77;color:#fff;border-color:#96c4dd}.mode-note{font-size:11px;color:#9bb2c6;margin:8px 0 0}.finish{position:absolute;inset:0;z-index:8;background:#101e2ce8;backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;gap:10px}.finish[hidden]{display:none}.finish h2{font-size:clamp(25px,4vw,41px);margin:0;color:#ffce66}.finish p{margin:0;font-size:clamp(13px,2vw,17px);font-weight:700}.finish .trophy{font-size:60px}.finish .drive{flex:0 0 auto;min-height:43px}.footer{color:#8399aa;font-size:11px;text-align:center;margin:15px 0 0}.small-mobile{display:none}
+@media(max-width:850px){.game{grid-template-columns:minmax(0,1fr)}.right{grid-template-columns:repeat(2,minmax(0,1fr))}.right .panel:last-child{grid-column:span 2}.route-strip{overflow-x:auto}.route-city{flex-shrink:0}.route-line{min-width:9px}}
+@media(max-width:520px){main{padding:9px 8px 18px}.brand-icon{width:37px;height:37px;font-size:23px}.brand p{font-size:9px}.tool{font-size:11px;padding:8px 7px}.hud{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.meter{padding:6px 9px}.meter label{font-size:9px}.meter strong{font-size:16px}.route-strip{margin-bottom:8px}.dispatch{padding:9px 11px}.context{font-size:12px}.question{font-size:22px}.scene{aspect-ratio:1000/600;min-height:205px}.signs{left:2%;right:2%;gap:3px;top:6%}.sign{border-width:2px;padding:6px 1px 4px;font-size:13px}.sign small{font-size:8px;letter-spacing:0}.sign .arrow{font-size:15px}.scene-badge{font-size:9px}.speed-limit{width:35px;height:35px;font-size:15px;border-width:3px}.dash{padding:8px 7px;gap:6px}.steer{width:39px;min-width:35px;min-height:40px}.speed{min-width:47px;font-size:16px}.drive{font-size:14px;padding:8px 9px;min-height:43px}.panel{padding:11px}.right{gap:7px}.cargo .cargo-box{width:37px;height:37px;font-size:24px}.cargo strong{font-size:14px}.cargo small,.legend,.info-row{font-size:11px}.legend{gap:6px}.finish .trophy{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><div class="brand-icon" aria-hidden="true">🚚</div><div><h1>EURO DELIVERY</h1><p>Pronoun driver</p></div></div><div class="tools"><button id="sound" class="tool" aria-pressed="false" title="Toggle sound">🔇 Sound</button><button id="restart" class="tool">↻ Restart</button></div></header>
+<section class="hud" aria-label="Trip dashboard">
+<div class="meter"><label>Current delivery</label><strong id="routeTitle">Hamburg → Berlin</strong><small id="distance">0 km driven</small></div>
+<div class="meter"><label>Earned</label><strong class="money" id="money">€0</strong><small>Correct deliveries</small></div>
+<div class="meter"><label>Fuel</label><div class="fuel"><strong id="fuelText">100%</strong><div class="fuelbar" aria-hidden="true"><i id="fuelFill"></i></div></div><small>Refuel at every city</small></div>
+<div class="meter"><label>Deliveries</label><strong id="totalDone">0 / 32</strong><small id="accuracy">First try: 0</small></div>
+</section>
+<nav class="route-strip" id="routeStrip" aria-label="Delivery route"></nav>
+<section class="game">
+<div class="left">
+<div class="dispatch"><div class="dispatch-top"><div class="dispatch-radio"><span class="dispatch-icon" aria-hidden="true">📻</span><span class="dispatch-label">Dispatcher · Choose the right word</span></div><span class="question-number" id="questionNo"></span></div><p id="context" class="context"></p><h2 class="question" id="question"></h2></div>
+<div class="scene" id="scene">
+<canvas id="road" width="1000" height="460" aria-label="Animated truck driving toward four road signs" role="img"></canvas>
+<div id="signs" class="signs" aria-label="Choose a lane"></div>
+<span id="sceneBadge" class="scene-badge">CHECKPOINT AHEAD</span><div class="speed-limit" aria-label="Speed limit 80">80</div>
+<div class="finish" id="finish" hidden><div class="trophy" aria-hidden="true">🏆</div><h2>Delivery complete!</h2><p id="finalMoney"></p><p id="finalScore"></p><button id="playAgain" class="drive">Drive again</button></div>
+</div>
+<div class="dash"><div class="wheel-buttons"><button id="left" class="steer" aria-label="Steer left">◀</button><button id="right" class="steer" aria-label="Steer right">▶</button></div><div class="speed"><span id="speed">0</span><small>km/h</small></div><button id="drive" class="drive" disabled>▸ DRIVE</button></div>
+<div class="feedback" id="feedback" aria-live="polite">Read the message. Choose a lane, then press DRIVE.</div>
+</div>
+<aside class="right">
+<section class="panel"><h2>Cargo manifest</h2><div class="cargo"><div class="cargo-box" id="cargoIcon">📦</div><div><strong id="cargoName"></strong><small id="cargoDest"></small></div></div><div class="info-row"><span>Packages unloaded</span><b id="legCount">0 / 4</b></div><div class="deliverybar" id="legBar"></div><div class="info-row"><span>Pay per package</span><b>€100</b></div></section>
+<section class="panel"><h2>Driving controls</h2><div class="legend"><div><span class="key">←</span><span class="key">→</span> Steer the truck</div><div><span class="key">1–4</span> Select a lane</div><div><span class="key">Space</span> Drive / Continue</div><div>🖱️ Tap a sign to steer</div></div></section>
+<section class="panel"><h2>Garage</h2><div class="swatch-row" id="colors"></div><h2 style="margin-top:16px">Trip length</h2><div class="switch"><button id="shortTrip">Short · 16</button><button id="fullTrip" class="active">Full · 32</button></div><p class="mode-note">Changing the trip length starts a new trip.</p></section>
+</aside>
+</section>
+<p class="footer">Original educational truck-driving game · English pronouns · No internet needed</p>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const CITY=['Hamburg','Berlin','Prague','Vienna','Munich','Milan','Lyon','Paris','Brussels'];
+const CARGO=[['📦','Toy boxes'],['🍎','Fresh apples'],['📚','School books'],['🧸','Teddy bears'],['🥛','Milk bottles'],['🪴','Garden plants'],['🎨','Art supplies'],['🎁','Presents']];
+const FAMILY=[
+ ['I','my','me','myself'],
+ ['you','your','you','yourself'],
+ ['he','his','him','himself'],
+ ['she','her','her','herself'],
+ ['it','its','it','itself'],
+ ['we','our','us','ourselves'],
+ ['you','your','you','yourselves'],
+ ['they','their','them','themselves']
+];
+const QA=[
+[
+ ['My name is Max.','___ drive a big truck.','I'],
+ ['I have a new truck.','This is ___ truck.','my'],
+ ['I am waiting at the depot.','Please give the keys to ___.','me'],
+ ['I have no helper.','I loaded the boxes by ___.','myself']
+],
+[
+ ['Talking to one driver.','___ can park here.','you'],
+ ['One driver: look at your map.','Where is ___ map?','your'],
+ ['Talking to one driver.','This package is for ___.','you'],
+ ['One driver: nobody helped you.','You fixed the truck by ___.','yourself']
+],
+[
+ ['This is Ben.','___ is a truck driver.','he'],
+ ['Ben has a red truck.','That is ___ truck.','his'],
+ ['Ben is at the depot.','Give the parcel to ___.','him'],
+ ['Ben worked alone.','He washed the truck by ___.','himself']
+],
+[
+ ['Anna is a driver.','___ drives to Vienna.','she'],
+ ['Anna has a new map.','This is ___ map.','her'],
+ ['Anna needs the keys.','Please give the keys to ___.','her'],
+ ['Anna was alone.','She fixed the box by ___.','herself']
+],
+[
+ ['This is a robot.','___ can carry boxes.','it'],
+ ['The robot has a battery.','This is ___ battery.','its'],
+ ['The robot needs a battery.','Give the battery to ___.','it'],
+ ['The robot needs no help.','It opens the door by ___.','itself']
+],
+[
+ ['Tom and I are drivers.','___ work together.','we'],
+ ['We have a green truck.','This is ___ truck.','our'],
+ ['We are at the depot.','Please bring the boxes to ___.','us'],
+ ['We had no help.','We loaded the truck by ___.','ourselves']
+],
+[
+ ['Talking to two drivers.','___ can park here.','you'],
+ ['Two drivers have a map.','Look at ___ map, drivers.','your'],
+ ['Talking to two drivers.','I have two parcels for ___.','you'],
+ ['Two drivers worked alone.','You fixed the truck by ___.','yourselves']
+],
+[
+ ['Ben and Anna are drivers.','___ are at the station.','they'],
+ ['Ben and Anna have a truck.','This is ___ truck.','their'],
+ ['Ben and Anna need the boxes.','Give the boxes to ___.','them'],
+ ['Ben and Anna had no help.','They unloaded the truck by ___.','themselves']
+]
+];
+const EXTRA=[['you'],['yourselves'],['them'],['hers'],['them','him'],['them'],['yourself'],['us']];
+const paint=[['#d34c40','Red'],['#287ec5','Blue'],['#40946e','Green'],['#dfb44d','Yellow'],['#52616e','Grey']];
+let mode='full',plan=[],index=0,leg=0,earned=0,firstTry=0,attempted=false,selected=-1,truckLane=1.5,truckTarget=1.5,phase='choose',wrongLanes=new Set(),answers=[],fuel=100,km=0,travel=0,speed=0,gate=0,truckColor=paint[0][0],sound=false,audio=null,driveTimer=null,lastTime=0,raf=null,tripToken=0;
+const canvas=$('#road'),ctx=canvas.getContext('2d');const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function createPlan(){const all=[];for(let i=0;i<8;i++){let types=mode==='full'?[0,1,2,3]:[i%4,(i+2)%4];types=shuffle(types);for(const t of types){let [context,text,answer]=QA[i][t];let opts=[...new Set([...FAMILY[i],...EXTRA[i]])];opts=opts.filter(x=>x!==answer);opts=shuffle(opts).slice(0,3);all.push({leg:i,context,text,answer,options:shuffle([answer,...opts])})}}return all}
+function msg(text,kind=''){$('#feedback').textContent=text;$('#feedback').className='feedback'+(kind?' '+kind:'')}
+function fmtSentence(q,filled){const h=$('#question');h.replaceChildren();let [before,after]=q.text.split('___');h.append(document.createTextNode(before));let a=filled? (before===''?q.answer.charAt(0).toUpperCase()+q.answer.slice(1):q.answer):'___';h.append(el('span','blank'+(filled?' filled':''),a),document.createTextNode(after))}
+function route(){let strip=$('#routeStrip');strip.replaceChildren();CITY.forEach((c,i)=>{if(i>0)strip.append(el('span','route-line'+(i<=leg?' passed':'')));let s=el('span','route-city'+(i<leg?' passed':i===leg?' current':''));s.append(el('span','dot'),document.createTextNode(c));strip.append(s)})}
+function hud(){const n=mode==='full'?4:2;const completed=Math.max(0,Math.min(n,index-leg*n+(phase==='success'?1:0)));$('#routeTitle').textContent=CITY[leg]+' → '+CITY[leg+1];$('#distance').textContent=km+' game km driven';$('#money').textContent='€'+earned;$('#fuelText').textContent=Math.round(fuel)+'%';$('#fuelFill').style.width=fuel+'%';$('#totalDone').textContent=(earned/100)+' / '+plan.length;$('#accuracy').textContent='First try: '+firstTry;$('#cargoIcon').textContent=CARGO[leg][0];$('#cargoName').textContent=CARGO[leg][1];$('#cargoDest').textContent='Deliver to '+CITY[leg+1];$('#legCount').textContent=completed+' / '+n;const bar=$('#legBar');bar.replaceChildren();for(let j=0;j<n;j++)bar.append(el('span',j<completed?'done':''));route()}
+function renderSigns(){let s=$('#signs');s.replaceChildren();answers.forEach((a,i)=>{let b=el('button','sign');b.type='button';b.setAttribute('aria-label','Lane '+(i+1)+': '+a);b.setAttribute('aria-pressed','false');b.append(el('small','','LANE '+(i+1)),el('span','',a),el('span','arrow','↓'));b.addEventListener('click',()=>selectLane(i));s.append(b)});updateSigns()}
+function updateSigns(){[...$('#signs').children].forEach((b,i)=>{b.className='sign'+(selected===i?' selected':'')+(wrongLanes.has(i)?' wrong':'')+(phase==='success'&&selected===i?' correct':'');b.disabled=phase!=='choose';b.setAttribute('aria-pressed',String(selected===i))});$('#left').disabled=$('#right').disabled=phase!=='choose';$('#drive').disabled=phase==='driving'||phase==='finish'||(phase==='choose'&&(selected<0||wrongLanes.has(selected)));$('#drive').textContent=phase==='driving'?'DRIVING…':phase==='success'?(index===plan.length-1?'FINISH TRIP ✓':'NEXT DELIVERY →'):'▸ DRIVE';$('#sceneBadge').textContent=phase==='success'?'DELIVERY CONFIRMED':phase==='driving'?'APPROACHING CHECKPOINT':selected<0?'CHECKPOINT AHEAD':'LANE '+(selected+1)+' SELECTED'}
+function startQuestion(){if(index>=plan.length){finish();return}let q=plan[index];if(q.leg!==leg){leg=q.leg;fuel=100}phase='choose';selected=-1;wrongLanes=new Set();attempted=false;answers=q.options.slice();gate=0;speed=0;$('#context').textContent=q.context;fmtSentence(q,false);$('#questionNo').textContent='Package '+(index+1)+' / '+plan.length;renderSigns();hud();msg('Read the message. Choose a lane, then press DRIVE.')}
+function selectLane(i){if(phase!=='choose')return;selected=Math.max(0,Math.min(3,i));truckTarget=selected;updateSigns();if(wrongLanes.has(selected))msg('This exit was wrong. Choose another lane.','bad');else msg('Lane '+(selected+1)+' — '+answers[selected]+'. Press DRIVE to take the exit.')}
+function steer(direction){if(phase!=='choose')return;let i=selected<0?(direction<0?1:2):selected+direction;selectLane(i)}
+function playTone(good){if(!sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();let notes=good?[440,554,659]:[220,165];notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();let t=audio.currentTime+i*.12;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
+function drive(){if(phase==='success'){index++;if(index===plan.length)finish();else startQuestion();return}if(phase!=='choose'||selected<0||wrongLanes.has(selected))return;phase='driving';gate=0;speed=0;updateSigns();msg('Driving through lane '+(selected+1)+'…');const token=tripToken;driveTimer=setTimeout(()=>{if(token!==tripToken)return;resolveCheckpoint()},reduced?320:1150)}
+function resolveCheckpoint(){if(phase!=='driving')return;let q=plan[index];speed=0;gate=0;if(answers[selected]===q.answer){phase='success';earned+=100;km+=25;fuel=Math.max(0,fuel-100/(mode==='full'?4:2));if(!attempted)firstTry++;fmtSentence(q,true);hud();playTone(true);msg('✓ Correct delivery! +€100. '+(index===plan.length-1?'Great work!':(plan[index+1].leg!==leg?'Welcome to '+CITY[leg+1]+'! Refuel for the next city.':'Say the full sentence, then continue.')),'good')}else{phase='choose';wrongLanes.add(selected);attempted=true;playTone(false);msg('✗ Wrong exit! No problem — choose a different lane.','bad')}updateSigns()}
+function finish(){phase='finish';$('#finish').hidden=false;$('#finalMoney').textContent='€'+earned+' earned · '+plan.length+' packages delivered';$('#finalScore').textContent=firstTry+' / '+plan.length+' correct on the first try';$('#drive').disabled=true;$('#left').disabled=$('#right').disabled=true;$('#sceneBadge').textContent='BRUSSELS · TRIP COMPLETE';$('#routeStrip').querySelectorAll('.route-city').forEach(e=>{e.className='route-city passed'});$('#routeStrip').querySelectorAll('.route-line').forEach(e=>e.className='route-line passed');msg('Well done, Pronoun Driver!','good');playTone(true)}
+function reset(nextMode=mode){tripToken++;clearTimeout(driveTimer);mode=nextMode;plan=createPlan();index=0;leg=0;earned=0;firstTry=0;fuel=100;km=0;speed=0;travel=0;truckLane=1.5;truckTarget=1.5;$('#finish').hidden=true;$('#shortTrip').classList.toggle('active',mode==='short');$('#fullTrip').classList.toggle('active',mode==='full');startQuestion()}
+$('#left').addEventListener('click',()=>steer(-1));$('#right').addEventListener('click',()=>steer(1));$('#drive').addEventListener('click',drive);$('#restart').addEventListener('click',()=>reset());$('#playAgain').addEventListener('click',()=>reset());$('#shortTrip').addEventListener('click',()=>{if(mode!=='short')reset('short')});$('#fullTrip').addEventListener('click',()=>{if(mode!=='full')reset('full')});
+$('#sound').addEventListener('click',()=>{sound=!sound;$('#sound').setAttribute('aria-pressed',String(sound));$('#sound').textContent=sound?'🔊 Sound':'🔇 Sound';playTone(true)});
+paint.forEach(([color,name],i)=>{const b=el('button','swatch'+(i===0?' active':''));b.style.background=color;b.setAttribute('aria-label',name+' truck');b.title=name+' truck';b.addEventListener('click',()=>{truckColor=color;document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===b))});$('#colors').append(b)});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(['ArrowLeft','ArrowRight',' ','1','2','3','4'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')steer(-1);else if(e.key==='ArrowRight')steer(1);else if(e.key===' ')drive();else selectLane(Number(e.key)-1)}});
+// Original, vector-like painted truck and road, drawn on canvas. No game assets.
+function poly(points,fill){ctx.fillStyle=fill;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
+function rect(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}
+function round(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill()}
+function line(x1,y1,x2,y2,c,w){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+const W=1000,H=460,HZ=167,CX=500;
+function project(l,t){return [CX+(l-2)*(20+230*t),HZ+(H-HZ)*t]}
+function tree(x,y,s,color){rect(x-2*s,y-9*s,4*s,13*s,'#685c45');poly([[x,y-49*s],[x-19*s,y-9*s],[x+19*s,y-9*s]],color);poly([[x,y-36*s],[x-24*s,y+1*s],[x+24*s,y+1*s]],color)}
+function cloud(x,y,s){ctx.fillStyle='#f6faf1a8';for(const [dx,dy,r] of [[0,0,17],[24,-9,24],[48,0,21],[70,6,14]]){ctx.beginPath();ctx.ellipse(x+dx*s,y+dy*s,r*s,12*s+(r/4)*s,0,0,Math.PI*2);ctx.fill()}}
+function landscape(t){let sky=ctx.createLinearGradient(0,0,0,HZ+50);sky.addColorStop(0,leg%3===2?'#7fa6bd':'#74b9dd');sky.addColorStop(1,'#e1e9d8');rect(0,0,W,H,sky);cloud(85,54,1.2);cloud(380,28,.8);cloud(720,65,1.5);if(leg%3===1||leg>=4&&leg<=5){poly([[0,166],[0,94],[115,114],[175,65],[230,114],[293,86],[370,142],[443,120],[500,171]],'#8ba2ac');poly([[560,168],[636,127],[687,78],[736,110],[790,59],[846,105],[914,75],[1000,123],[1000,177]],'#8da4a9');poly([[151,92],[175,65],[201,96],[181,89],[172,98]],'#e8f0ed');poly([[768,84],[790,59],[817,87],[799,82],[789,95]],'#e8f0ed')}
+poly([[0,141],[96,108],[198,130],[300,143],[401,153],[500,166],[633,151],[790,113],[909,123],[1000,100],[1000,H],[0,H]],'#77985f');
+poly([[0,185],[200,152],[360,166],[500,179],[690,157],[1000,156],[1000,H],[0,H]],leg%2?'#8aa95e':'#8fae58');
+poly([[0,247],[180,185],[390,177],[480,169],[365,H],[0,H]],'#7c9b57');poly([[530,174],[753,182],[1000,240],[1000,H],[665,H]],'#9eae61');
+for(let j=0;j<20;j++){let v=((j/20+t*.035)%1);let p=v*v;let y=HZ+12+230*p;let x1=460-470*p-33*(j%3);let x2=545+470*p+21*(j%3);let s=.14+1.6*p;if(x1>0)tree(x1,y,s,j%2?'#30573e':'#3e6c46');if(x2<W)tree(x2,y,s,j%2?'#426d42':'#2e5a3e')}
+if(leg%2===0){for(let j=0;j<5;j++){let x=730+j*42,y=166-j%2*4;rect(x,y-24,28,24,'#eddec2');poly([[x-3,y-24],[x+14,y-39],[x+31,y-24]],'#a65342');rect(x+5,y-15,6,7,'#58778b');rect(x+17,y-15,6,7,'#58778b')}}
+}
+function road(t){poly([[455,HZ],[545,HZ],[1000,H],[0,H]],'#858b8a');poly([[460,HZ],[540,HZ],[985,H],[15,H]],'#424c54');poly([[464,HZ],[536,HZ],[973,H],[27,H]],'#4d575e');for(let k=0;k<4;k++){let [a,b]=project(k,0),[x,y]=project(k,1);if(k===0)line(a,b,x,y,'#e1e3d6',4)}
+let [rx,ry]=project(4,1);line(540,HZ,rx,ry,'#e1e3d6',4);
+for(let l=1;l<4;l++){for(let j=0;j<13;j++){const v=((j/13+t*.025)%1),p=v*v,p2=Math.min(1,p+.018+.065*p);const a=project(l,p),b=project(l,p2);line(a[0],a[1],b[0],b[1],'#e8e9df',1+3*p)}}
+if(selected>=0){let a=project(selected,0),b=project(selected+1,0),c=project(selected+1,1),d=project(selected,1);poly([a,b,c,d],phase==='success'?'#36c27538':wrongLanes.has(selected)?'#e2585835':'#ffd05b20');}
+for(let j=0;j<7;j++){let t2=((j/7+t*.02)%1);let p=t2*t2,y=HZ+280*p,lx=452-495*p,rx=548+495*p;let s=.25+1.3*p;rect(lx,y-12*s,4*s,14*s,'#eee');rect(lx,y-12*s,4*s,4*s,'#303a3e');rect(rx,y-12*s,4*s,14*s,'#eee');rect(rx,y-12*s,4*s,4*s,'#303a3e')}
+}
+function checkpoint(){let p=phase==='driving'?Math.min(.86,.2+gate*.66):.20;let [left,y]=project(0,p),[right]=project(4,p);let w=right-left;let top=y-(18+70*p);rect(left-3,top,5+5*p,y-top,'#63757d');rect(right-3,top,5+5*p,y-top,'#63757d');rect(left-3,top,w+6,5+5*p,'#d3d8d8');rect(left-3,top+3,w+6,2,'#5d6e75');for(let i=0;i<4;i++){let x=left+w*(i+.5)/4;round(x-7-7*p,top+8,14+14*p,10+7*p,3,i===selected?(phase==='success'?'#83ff9f':wrongLanes.has(i)?'#ef7877':'#ffc95d'):'#d5e8e3')}}
+function truck(){let lane=truckLane;let [x,y]=project(lane+.5,.89);let s=.92;let bw=112*s,bh=130*s;let x0=x-bw/2,y0=y-bh;
+ctx.fillStyle='#1b242c60';ctx.beginPath();ctx.ellipse(x,y+3,bw*.67,20,0,0,Math.PI*2);ctx.fill();
+round(x0+5,y0+22,bw-10,bh-1,8,'#20272d');round(x0-10,y0+73,16,46,5,'#20262a');round(x0+bw-6,y0+73,16,46,5,'#20262a');rect(x0-11,y0+80,7,17,'#485359');rect(x0+bw+4,y0+80,7,17,'#485359');
+poly([[x0,y0+15],[x0+11,y0],[x0+bw-11,y0],[x0+bw,y0+15]],truckColor);round(x0,y0+15,bw,bh-28,7,'#d3d8d7');rect(x0+5,y0+21,bw-10,bh-39,'#ebece6');rect(x0+6,y0+21,(bw-13)/2,bh-39,'#f1f0e9');rect(x-2,y0+20,4,bh-39,'#9babae');for(let j=0;j<4;j++){rect(x0+6,y0+30+j*18,5,4,'#a1a5a4');rect(x0+bw-11,y0+30+j*18,5,4,'#a1a5a4')}
+rect(x0+12,y0+26,bw-24,12,truckColor);ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('EURO DELIVERY',x,y0+32,bw-27);
+rect(x0+16,y0+50,bw-32,3,'#b1b8b5');rect(x0+14,y0+58,3,33,'#8a9495');rect(x0+bw-17,y0+58,3,33,'#8a9495');round(x0+1,y0+bh-27,bw-2,18,4,truckColor);rect(x0+8,y0+bh-21,19,7,'#ee575a');rect(x0+bw-27,y0+bh-21,19,7,'#ee575a');rect(x0+8,y0+bh-20,8,2,'#ffd3c5');rect(x0+bw-16,y0+bh-20,8,2,'#ffd3c5');round(x-17,y0+bh-22,34,11,2,'#f0e5a7');ctx.fillStyle='#293c46';ctx.font='bold 8px system-ui';ctx.fillText('ED  24',x,y0+bh-16.5);rect(x0+3,y0+bh-10,bw-6,5,'#242c32')
+}
+function render(ts){if(!lastTime)lastTime=ts;let dt=Math.min(.05,(ts-lastTime)/1000);lastTime=ts;truckLane+=(truckTarget-truckLane)*Math.min(1,dt*9);if(reduced)truckLane=truckTarget;if(phase==='driving'){speed=Math.min(80,speed+dt*90);travel+=dt*speed*1.6;gate=Math.min(1,gate+dt/1.1)}else if(phase==='choose'){speed=0;travel+=reduced?0:dt*3}else{speed=0}$('#speed').textContent=Math.round(speed);landscape(travel);road(travel);checkpoint();truck();raf=requestAnimationFrame(render)}
+reset();raf=requestAnimationFrame(render);
+</script>
+</body></html>
