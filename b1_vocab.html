@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B1 Vocabulary Arcade</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#23465a,#101827 65%);color:#f8fafc;font:18px system-ui;min-height:100vh}main{max-width:950px;margin:auto;padding:30px 18px}h1{font-size:clamp(30px,5vw,52px);margin:8px 0}small{color:#9ed9cf;letter-spacing:3px}button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 20px;background:#d9f9e9;color:#12382e;font-weight:700}button:hover{filter:brightness(.92)}nav{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}nav button.active{background:#ffcf80;color:#38250b}.panel{background:#ffffff0d;border:1px solid #ffffff25;border-radius:28px;padding:25px}.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a8e9dc}#prompt{font-size:30px;text-align:center;margin:25px 0;min-height:70px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.mole{background:#284e53;border:2px solid #76c8a9;color:white;min-height:100px;animation:pop .35s ease}.mole:before{content:'🐹';display:block;font-size:28px}@keyframes pop{from{transform:scale(.75);opacity:.2}to{transform:scale(1);opacity:1}}.chat{background:#142c39;padding:18px;border-radius:20px;display:flex;flex-direction:column;gap:12px;margin:20px 0}.bubble{background:#344a59;padding:16px;border-radius:18px 18px 18px 3px;max-width:85%}.reply{align-self:flex-end;background:#28644f;border-radius:18px 18px 3px 18px}.feedback{min-height:60px;padding:14px 0;font-weight:600}.wrong{background:#813d48!important;color:white}.right{background:#76e3a8!important;color:#103323}.footer{display:flex;gap:10px;flex-wrap:wrap}progress{width:100%;height:12px;accent-color:#83e5bb}#next{background:#ffcf80}#hint{background:#344a59;color:white} @media(max-width:500px){.grid{grid-template-columns:1fr}#prompt{font-size:24px}.panel{padding:15px}}</style><main><small>ENGLISH • B1 • VOCABULARY</small><h1>Vocabulary Arcade ✨</h1><p>Catch the words. Complete the conversations.</p><nav><button id="tab0" onclick="start(0)">🐹 Whack-a-Mole</button><button id="tab1" onclick="start(1)">💬 Finish the Chat</button></nav><section class="panel"><div class="stats"><span id="count"></span><span id="score"></span><span id="streak"></span></div><progress id="progress"></progress><div id="game"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="footer"><button id="next" onclick="advance()" hidden>Next →</button><button id="hint" onclick="hint()">Hint</button><button onclick="start(mode)">↻ Restart</button></div></section></main><script>
+const raw=`get lost|потеряться|Are you worried about travelling alone?|Yes, I might ___ in a new city.
+lose – lost – lost|терять|Can you give me the three forms of the verb meaning «терять»?|Sure: ___ .
+bump into|неожиданно встретить|Do you ever see old classmates by chance?|Yes, I sometimes ___ them at the mall.
+Stone Age|каменный век|My phone is so old!|It looks like something from the ___!
+stare at|пристально смотреть на|Why is that guy making you uncomfortable?|He keeps trying to ___ me.
+a real lifesaver|настоящий спаситель|I brought you a spare charger.|Thanks! You're ___!
+unfamiliar|незнакомый|Do you know this neighbourhood?|No, it's completely ___ to me.
+booth|будка|Where can we buy tickets?|At the ticket ___ near the entrance.
+rush|спешить|We have plenty of time.|Great, we don't need to ___ .
+charge|заряжать|My battery is at 2%.|You should ___ your phone.
+charger|зарядное устройство|Can I borrow something for my dead phone?|Sure, here's my ___ .
+plug in|подключать к розетке|Why isn't the lamp working?|You need to ___ the lamp first.
+figure out|разобраться|Do you understand these instructions?|Not yet. I'm trying to ___ how it works.
+shout|кричать|I can hear you perfectly.|Sorry, I didn't mean to ___ at you.
+swallow my pride|проглотить свою гордость|Are you going to apologise first?|Yes, I'll have to ___ and say sorry.
+burst into tears|разрыдаться|How did you feel when you heard the sad news?|I felt like I was going to ___ .
+sympathetic|сочувствующий|Was your friend kind when you told her about your problem?|Yes, she was very ___ .
+turn out to be|оказаться|Do you think the interview will be difficult?|It might ___ easier than we expect.
+she has been through a lot|она через многое прошла|Why are you so patient with Anna?|Because ___ this year.
+recall|припоминать|Can you describe the accident?|I'll try to ___ the exact details.
+remember|помнить|Don't forget our meeting tomorrow.|Of course, I'll ___ .
+memorise|запоминать наизусть|How are you preparing for the play?|I need to ___ all my lines word for word.
+even|даже|Did anyone help you?|No, not ___ my best friend.
+know|знать|Can you tell me his address?|Sorry, I don't ___ it.
+now|сейчас|When do you need my answer?|Right ___, please.
+she doesn't know how to use it|она не знает как этим пользоваться|Why isn't Grandma using her new tablet?|Because ___ .
+last year|в прошлом году|When did you visit Spain?|I went there ___ .
+old news|уже неактуальная информация|Did you hear that they broke up?|That's ___! Everyone heard about it months ago.
+it takes ages / forever|это занимает целую вечность|Why don't you take the bus?|Because ___ to get there.
+accidentally|случайно|Why did you delete my photo?|I'm sorry, I did it ___ .
+suggest|предлагать|What should we do tonight?|I ___ watching a film at home.
+regret|сожалеть|Are you glad you quit your job?|No, I really ___ my decision.
+at least|по крайней мере|We missed the train.|Well, ___ we have somewhere warm to wait.
+at last|наконец-то|The delivery has finally arrived!|___! I've been waiting all day.
+what was her point?|что она хотела этим сказать?|She gave a long speech but I didn't understand the message.|So, ___
+I don't care|мне всё равно|Pizza or burgers?|___ . Either is fine.
+glance at|бросить взгляд на|Can you quickly check my message?|Sure, I'll ___ it before I leave.
+annoyed|раздражённый|Why are you so quiet?|I'm ___ with my neighbour. He's making noise again.
+whole|целый / весь|How much pizza did he eat?|The ___ thing!
+then it hit her|потом до неё дошло|When did Mia understand why he was angry?|She thought about it for a minute, and ___ .
+she realised|она осознала|Why did Mia change her plans?|Because ___ that she had made a mistake.
+familiar|знакомый|Have we met before?|Maybe. Your face looks ___ .
+scream|кричать / вопить|What do you do on a scary roller coaster?|I usually ___ in fear!
+choice|выбор|Should I stay or leave?|It's your ___ .
+chore|домашняя обязанность|What's your least favourite household task?|Washing dishes is the worst ___ .
+your|твой / ваш|Is this my bag?|No, ___ bag is on the chair.
+her|её|Is that Anna's jacket?|Yes, it's ___ jacket.
+she doesn't like|ей не нравится|Why doesn't Anna eat fish?|Because ___ the taste.
+go shopping|ходить за покупками|We have no food left.|Let's ___ after work.
+social|социальный / общественный|How do you keep in touch with friends?|I use ___ media.`;
+const data=raw.split('\n').map(x=>x.split('|'));const $=id=>document.getElementById(id);const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let mode=0,deck=[],i=0,points=0,run=0,locked=false,choices=[],timer;function start(m){clearInterval(timer);mode=m;deck=shuffle(data);i=points=run=0;document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('active',k===m));render()}function stats(){$('count').textContent=`Round ${Math.min(i+1,deck.length)} / ${deck.length}`;$('score').textContent=`⭐ ${points} XP`;$('streak').textContent=`🔥 ${run} streak`;$('progress').max=deck.length;$('progress').value=i}function render(){clearInterval(timer);stats();locked=false;$('next').hidden=true;$('hint').hidden=false;$('feedback').textContent='';let g=$('game');g.replaceChildren();if(i===deck.length){g.innerHTML=`<h2>🎉 Mission complete!</h2><p>You earned ${points} XP. Play again to improve your score.</p>`;$('hint').hidden=true;return}let d=deck[i];if(mode===0){let p=document.createElement('div');p.id='prompt';p.textContent=d[1];g.append(p)}else{let c=document.createElement('div');c.className='chat';for(let k=2;k<4;k++){let b=document.createElement('div');b.className='bubble '+(k===3?'reply':'');b.textContent=d[k];c.append(b)}g.append(c)}let grid=document.createElement('div');grid.id='options';grid.className='grid';g.append(grid);choices=shuffle([d,...shuffle(data.filter(x=>x!==d)).slice(0,3)]);draw();if(mode===0)timer=setInterval(()=>{if(!locked){choices=shuffle(choices);draw()}},3500)}function draw(){let g=$('options');g.replaceChildren();choices.forEach(d=>{let b=document.createElement('button');b.textContent=d[0];if(mode===0)b.className='mole';b.onclick=()=>answer(d,b);g.append(b)})}function answer(d,b){if(locked)return;locked=true;clearInterval(timer);let correct=deck[i];if(d===correct){points+=10;run++;b.classList.add('right');$('feedback').textContent='✓ Great! '+correct[0]+' — '+correct[1]}else{run=0;b.classList.add('wrong');$('feedback').textContent='Not quite. Correct answer: '+correct[0]+' — '+correct[1];[...$('options').children].forEach((el,k)=>{if(choices[k]===correct)el.classList.add('right')})}stats();$('next').hidden=false;$('hint').hidden=true}function hint(){if(!locked)$('feedback').textContent=mode===0?'Starts with: '+deck[i][0].slice(0,2)+'…':'Meaning: '+deck[i][1]}function advance(){if(locked){i++;render()}}start(0);</script></html>
